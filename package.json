@@ -1,0 +1,55 @@
+{
+  "name": "specviewer",
+  "private": true,
+  "version": "0.2.0",
+  "description": "SpecViewer — 本地 Markdown 规格文档阅读器（Tauri + Rust + React）",
+  "license": "MIT",
+  "author": "Nocturne (https://github.com/N0cturneXKSEC)",
+  "homepage": "https://github.com/N0cturneXKSEC/specviewer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/N0cturneXKSEC/specviewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/N0cturneXKSEC/specviewer/issues"
+  },
+  "keywords": [
+    "markdown",
+    "reader",
+    "spec",
+    "tauri",
+    "rust",
+    "react",
+    "desktop"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "shots": "node scripts/shots.mjs",
+    "tauri": "tauri",
+    "app:dev": "tauri dev",
+    "app:build": "tauri build",
+    "icons": "node scripts/gen-icons.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.1.1",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "marked": "^14.1.3",
+    "mermaid": "^12.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}

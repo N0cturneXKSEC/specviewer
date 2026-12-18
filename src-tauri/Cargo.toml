@@ -1,0 +1,33 @@
+[package]
+name = "specviewer"
+version = "0.2.0"
+description = "SpecViewer — a local-first Markdown spec document reader"
+authors = ["Nocturne"]
+edition = "2021"
+rust-version = "1.77"
+license = "MIT"
+repository = "https://github.com/N0cturneXKSEC/specviewer"
+homepage = "https://github.com/N0cturneXKSEC/specviewer#readme"
+
+[lib]
+name = "specviewer_lib"
+# 桌面端只需 rlib。staticlib/cdylib 是 Tauri 移动端模板的默认值，
+# 但在 MinGW 目标下 cdylib 会自动导出全部符号，触发 "export ordinal too large"。
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

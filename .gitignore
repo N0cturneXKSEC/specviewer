@@ -1,0 +1,22 @@
+# 依赖与构建产物
+node_modules
+dist
+src-tauri/target
+src-tauri/gen
+
+# 本地与临时文件
+.tmp-*
+*.local
+*.log
+.vite
+.env
+.env.*
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea
+
+# 截图产物与个人工作区
+shots
+.workbuddy

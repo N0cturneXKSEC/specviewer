@@ -1,0 +1,160 @@
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/Geist-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/GeistMono-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* 材质 · Obsidian（暗色产品） */
+  --page: #08090a;
+  --surface: #0d0f11;
+  --raised: #14171a;
+  --overlay: #1a1e22;
+  --ink: #f2f3f5;
+  --ink-2: #a7b0ba;
+  --ink-3: #6b747e;
+  --ink-4: #59616b;
+  --line: rgb(255 255 255 / 0.07);
+  --line-strong: rgb(255 255 255 / 0.14);
+
+  /* 主题色：唯一高饱和，只给「你现在在哪」。所有派生色都从这里算，换色只需改这一行 */
+  --accent: #ffb400;
+  --accent-deep: color-mix(in srgb, var(--accent) 62%, #000);
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 34%, transparent);
+  /* 主题色上的文字与高亮 */
+  --accent-ink: color-mix(in srgb, var(--accent) 8%, #000);
+  --accent-hover: color-mix(in srgb, var(--accent) 88%, #fff);
+  --accent-bright: color-mix(in srgb, var(--accent) 72%, #fff);
+
+  --danger: #ff5a5f;
+  --success: #62c894;
+
+  --font-display: "Geist", "Inter", "HarmonyOS Sans SC", "PingFang SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --font-body: "Geist", "Inter", "HarmonyOS Sans SC", "PingFang SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, "Cascadia Mono",
+    monospace;
+
+  --cut: 12px;
+  --cut-sm: 8px;
+  --rail: 74px;
+  --titlebar: 40px;
+  --statusbar: 26px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-press: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-snap: cubic-bezier(0.45, 0.05, 0.25, 1);
+
+  /* 切角模板：左上 + 右下 */
+  --clip-panel: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+  --clip-tile: polygon(
+    var(--cut-sm) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 var(--cut-sm)
+  );
+  --clip-btn: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+::selection {
+  background: var(--accent);
+  color: #0a0b0c;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: inherit;
+}
+
+/* 滚动条：细、无轨道 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.13) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.12);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+  background-clip: padding-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
